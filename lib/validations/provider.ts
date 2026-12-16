@@ -16,22 +16,25 @@ export const locationSchema = z.object({
   capturedAt: z.string().datetime().optional(),
 });
 
-const onboardingAddressSchema = addressSchema.extend({
-  full: z.string().max(300),
-  city: z.string().max(80).optional(),
-  state: z.string().max(80).optional(),
-  postalCode: z.string().max(12).optional(),
+const onboardingAddressSchema = z.object({
+  full: z.string(),
+  line1: z.string().optional(),
+  line2: z.string().optional(),
+  city: z.string().optional(),
+  state: z.string().optional(),
+  postalCode: z.string().optional(),
+  country: z.string().default("India"),
 });
 
 export const onboardingSchema = z.object({
-  fullName: z.string().min(2).max(120),
-  mobile: z.string().min(10).max(15),
+  fullName: z.string(),
+  mobile: z.string(),
   email: z.string().email(),
   photoUrl: z.string().url().optional(),
   type: z.enum(["individual", "business"]),
   address: onboardingAddressSchema,
   location: locationSchema,
-  pan: z.string().max(10).optional(),
+  pan: z.string().optional(),
   identityConsent: z.boolean(),
   cash: z.boolean(),
   digital: z.boolean(),
@@ -39,8 +42,8 @@ export const onboardingSchema = z.object({
   delivery: z.boolean(),
   minAmount: z.number().min(0),
   maxAmount: z.number().min(0),
-  businessName: z.string().trim().min(2).max(160).optional().or(z.literal("")),
-  gstin: z.string().max(15).optional(),
+  businessName: z.string().optional().or(z.literal("")),
+  gstin: z.string().optional(),
 });
 
 export const availabilitySchema = z.object({
