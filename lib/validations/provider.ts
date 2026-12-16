@@ -32,7 +32,7 @@ export const onboardingSchema = z.object({
   delivery: z.boolean(),
   minAmount: z.number().min(0),
   maxAmount: z.number().min(0),
-  businessName: z.string().min(2).max(160).optional(),
+  businessName: z.string().trim().min(2).max(160).optional().or(z.literal("")),
   gstin: z.string().max(15).optional(),
 });
 

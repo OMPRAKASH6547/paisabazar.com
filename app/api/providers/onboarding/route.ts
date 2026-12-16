@@ -31,7 +31,13 @@ export async function POST(request: Request) {
   if (error || !session) return error;
 
   const parsed = onboardingSchema.safeParse(await request.json());
-  if (!parsed.success) return jsonError(parsed.error.issues[0]?.message ?? "Invalid onboarding data");
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    const field = issue?.path.join(".");
+    return jsonError(
+      issue ? `${field ? `${field}: ` : ""}${issue.message}` : "Invalid onboarding data",
+    );
+  }
   const data = parsed.data;
   if (data.maxAmount < data.minAmount) return jsonError("Maximum amount must be greater than minimum.");
   if (!data.identityConsent) return jsonError("Verification consent is required.");
