@@ -16,13 +16,20 @@ export const locationSchema = z.object({
   capturedAt: z.string().datetime().optional(),
 });
 
+const onboardingAddressSchema = addressSchema.extend({
+  full: z.string().max(300),
+  city: z.string().max(80).optional(),
+  state: z.string().max(80).optional(),
+  postalCode: z.string().max(12).optional(),
+});
+
 export const onboardingSchema = z.object({
   fullName: z.string().min(2).max(120),
   mobile: z.string().min(10).max(15),
   email: z.string().email(),
   photoUrl: z.string().url().optional(),
   type: z.enum(["individual", "business"]),
-  address: addressSchema,
+  address: onboardingAddressSchema,
   location: locationSchema,
   pan: z.string().max(10).optional(),
   identityConsent: z.boolean(),
